@@ -86,6 +86,3 @@ These thresholds are basic indicators and should not be treated as definitive pr
 - System repairs and configuration changes are not performed automatically.
 - Administrative privileges are not required for the basic diagnostic functions.
 
-## Project Scope
-
-This is an educational project designed to demonstrate practical Windows administration and entry-level IT Support skills. It is not intended to replace enterprise monitoring or professional diagnostic solutions.
