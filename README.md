@@ -1,108 +1,91 @@
-\# TechNova Workstation Health Check
+# TechNova Workstation Health Check
 
+A PowerShell-based workstation diagnostic tool designed to simulate basic IT Support tasks and Windows troubleshooting in a corporate environment.
 
+## Project Overview
 
-\## Overview
+This project was developed as part of a practical IT Support portfolio, simulating a workstation health assessment for an employee reporting slow performance, application delays, and occasional system freezes.
 
-A PowerShell-based workstation diagnostic tool developed to simulate basic IT Support and Windows troubleshooting tasks.
+The script collects system information, monitors hardware resource usage, analyses running processes, and generates an automated health report.
 
+## Features
 
+- **System Information:** Retrieves computer name, logged-in user, Windows version, and last boot time.
+- **CPU Monitoring:** Collects processor information and current CPU utilization.
+- **Memory Monitoring:** Calculates total RAM, available memory, and percentage of RAM usage.
+- **Disk Monitoring:** Checks storage capacity, available space, and disk utilization.
+- **Process Analysis:** Identifies the top 10 processes consuming the most working-set memory.
+- **Health Assessment:** Classifies CPU, RAM, and disk status as `HEALTHY`, `WARNING`, or `CRITICAL` based on predefined thresholds.
+- **Automated Reporting:** Generates a TXT report containing system information and hardware health indicators.
 
-\## Features
+## Technologies Used
 
-\- Collects Windows system information.
+| Technology | Purpose |
+|---|---|
+| Windows 11 | Operating system |
+| PowerShell 5.1 | Scripting and automation |
+| CIM / WMI | System and hardware information retrieval |
+| Git | Version control |
+| GitHub | Project documentation and portfolio hosting |
 
-\- Monitors CPU utilization.
-
-\- Measures RAM usage and availability.
-
-\- Checks disk capacity and available storage.
-
-\- Identifies the top 10 memory-consuming processes.
-
-\- Automatically classifies system health as Healthy, Warning, or Critical.
-
-\- Generates a workstation health report in TXT format.
-
-
-
-\## Technologies
-
-\- Windows 11
-
-\- Windows PowerShell 5.1
-
-\- Windows Management Instrumentation (WMI)
-
-\- Common Information Model (CIM)
-
-
-
-\## Project Structure
+## Project Structure
 
 ```text
-
 Project-01-Workstation-Health/
-
+│
 ├── HealthCheck.ps1
-
 ├── README.md
-
 └── Reports/
-
-&#x20;   └── HealthReport-DESKTOP.txt
-
+    └── HealthReport-COMPUTERNAME.txt
 ```
 
+## How to Run
 
-
-\## Usage
-
-
-
-Open PowerShell and execute:
-
-
+1. Download or clone this repository.
+2. Open Windows PowerShell.
+3. Navigate to the project directory.
+4. Execute the script:
 
 ```powershell
-
-.\\HealthCheck.ps1
-
+.\HealthCheck.ps1
 ```
 
+The diagnostic results will be displayed in the PowerShell terminal.
 
+A health report will also be generated automatically in the `Reports` directory.
 
-The diagnostic report is automatically saved in the Reports directory.
+## Health Assessment Thresholds
 
+The script uses predefined thresholds to classify workstation resource usage.
 
+| Resource | Healthy | Warning | Critical |
+|---|---:|---:|---:|
+| CPU | Below 75% | 75–89% | 90% or higher |
+| RAM | Below 80% | 80–89% | 90% or higher |
+| Disk | Below 90% | 90–94% | 95% or higher |
 
-\## Learning Objectives
+These thresholds are basic indicators and should not be treated as definitive proof of a hardware or software failure.
 
-\- Windows workstation diagnostics.
+## Skills Demonstrated
 
-\- PowerShell scripting and automation.
+- Windows workstation troubleshooting.
+- PowerShell scripting and automation.
+- System resource monitoring.
+- Process management and analysis.
+- Working with CIM and WMI.
+- Conditional logic and health classification.
+- Automated diagnostic reporting.
+- Git and GitHub version control.
 
-\- Hardware resource monitoring.
+## Limitations
 
-\- Process analysis.
+- CPU utilization is based on a single measurement and may not represent sustained performance.
+- Health thresholds are predefined and intended for basic diagnostics.
+- Process memory measurements represent working-set memory, not total private memory.
+- The script identifies potential resource pressure but does not independently diagnose its root cause.
+- System repairs and configuration changes are not performed automatically.
+- Administrative privileges are not required for the basic diagnostic functions.
 
-\- Conditional logic.
+## Project Scope
 
-\- Automated reporting.
-
-
-
-\## Limitations
-
-\- CPU utilization is based on a single measurement.
-
-\- Health thresholds are configurable and intended for basic diagnostics.
-
-\- Process memory measurements represent working-set memory, not total private memory.
-
-\- System integrity repair is not automated.
-
-\- Administrative privileges are not required for the basic diagnostic modules.
-
-
-
+This is an educational project designed to demonstrate practical Windows administration and entry-level IT Support skills. It is not intended to replace enterprise monitoring or professional diagnostic solutions.
